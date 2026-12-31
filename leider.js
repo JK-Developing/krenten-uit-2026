@@ -101,7 +101,7 @@ function maakLeider({ bank, opslag, oud, opties, opStaat }) {
     const l = r[r.length - 1]; S.krent = l && l.p < r[0].p ? l.id : ''; vrij.delete(S.krent);
     const pr = [['lach', 'Mememinister', 'Maakte de meme waar de tafel om lachte.'], ['fop', 'Meesterbluffer', 'Fopte de meeste mensen. Zondag even bijpraten met de ouderling.'], ['vroom', 'Ouderling van dienst', 'Scoorde het best onder de kansel en op de synode.'], ['loop', 'Haas van Maarssen', 'Liep het hardst bij de marathonvragen.'], ['podium', 'Publiekslieveling', 'Kreeg het mooiste cijfer van de jury.'], ['stem', 'Onderwerp van gesprek', 'Werd het vaakst genoemd bij "Wie van ons?".'], ['snel', 'Snelste vinger', 'Had het antwoord al voor de vraag uit was.']];
     for (const [k, t, w] of pr) { const b = [...vrij].sort((x, y) => st(y)[k] - st(x)[k])[0]; if (b && st(b)[k] > 0) { T.push({ id: b, t, w }); vrij.delete(b); } }
-    [...vrij].forEach(id => T.push({ id, t: 'Poedersuikerprijs', w: 'Weinig krenten, wel de meeste smaak.' }));
+    [...vrij].forEach(id => T.push({ id, t: 'Poedersuiker\u00adprijs', w: 'Weinig krenten, wel de meeste smaak.' }));
     S.titels = T; uit();
   }
   function bericht(m) {

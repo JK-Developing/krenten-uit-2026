@@ -106,7 +106,7 @@
     const leeg = Math.max(0, Math.min(S.max, 9) - S.sp.length), k = (l, n, o) => `<div class="keuze"><span>${l}</span>${o.map(([v, t]) => `<button data-do="stel" data-k="${n}" data-v="${v}" aria-pressed="${S[n] === v}">${t}</button>`).join('')}</div>`;
     return `${L ? `<div class="bord codebord"><p><b>Geef deze code door</b></p><output>${code}</output><div class="qr">${qr()}</div><p class="klein">Scannen kan ook. Of ga naar ${esc(link().replace(/^https?:\/\//, '').replace(/#.*/, ''))}</p><button class="knop stil" data-do="kopie">Kopieer uitnodiging</button></div>` : `<h2>Je ligt in het vet, ${esc(ik.naam)}</h2><p>Wacht tot de spelleider begint. Pak alvast een servetje.</p>`}
     <h3>${S.sp.length} van ${S.max} aan tafel</h3><div class="gasten">${S.sp.map(p => `<div class="gast ${p.on ? '' : 'weg'}">${pop(p)}${esc(p.naam)}${L && p.id !== ik.id ? `<button data-do="weg" data-v="${p.id}" aria-label="${esc(p.naam)} verwijderen">×</button>` : ''}</div>`).join('')}${'<div class="gast"><div class="leeg"></div></div>'.repeat(leeg)}</div>
-    ${L ? `<div class="bord instel"><h3>Zo spelen we</h3>${k('Aantal spelers', 'max', [4, 5, 6, 8, 10].map(n => [n, n]))}${k('Hoe lang speel je?', 'duur', [[10, '10 min'], [15, '15 min'], [20, '20 min']])}${k('Bedenktijd per vraag', 'sec', [[20, '20 s'], [25, '25 s'], [35, '35 s']])}</div>` : ''}`;
+    ${L ? `<div class="bord instel"><h3>Zo spelen we</h3>${k('Aantal spelers', 'max', [4, 5, 6, 7, 8, 10].map(n => [n, n]))}${k('Hoe lang speel je?', 'duur', [[10, '10 min'], [15, '15 min'], [20, '20 min']])}${k('Bedenktijd per vraag', 'sec', [[20, '20 s'], [25, '25 s'], [35, '35 s']])}</div>` : ''}`;
   }
   function menu() {
     const mag = S.beurt === ik.id, vrij = S.ger.some(g => !g.op);
@@ -142,8 +142,8 @@ const bl = I.soort === 'bluf';
     return `${kop()}${b}<p class="uitleg">${esc(R.f)}</p><div class="bord"><h3>${p && p.plus ? `Jij krijgt ${p.plus} krenten` : 'Geen krenten voor jou deze keer'}</h3>${stand()}</div>`;
   }
   function einde() {
-    const t = S.titels, w = sp(t[0] && t[0].id);
-    return `<div class="winnaar">${w ? `<div class="wieg">${pop(w, { hat: '', extra: 'kroon', krenten: 24 })}</div><h1>${w.id === ik.id ? 'Jij wint!' : esc(w.naam) + ' wint!'}</h1><h2>${esc(t[0].t)}</h2><p>${esc(t[0].w)}</p>` : ''}</div>
+    const t = S.titels, w = sp(t[0] && t[0].id), W = w ? S.sp.filter(p => p.p === w.p) : [];
+    return `<div class="winnaar">${w ? `<div class="${W.length > 1 ? 'groep' : 'wieg'}">${W.map(p => pop(p, { hat: '', extra: 'kroon', krenten: 24 })).join('')}</div><h1>${W.length > 1 ? en(W.map(p => p.id)) + ' winnen samen!' : w.id === ik.id ? 'Jij wint!' : esc(w.naam) + ' wint!'}</h1><h2>${esc(t[0].t)}</h2><p>${esc(t[0].w)}</p>` : ''}</div>
     ${sp(S.krent) ? `<div class="bord titel krenterig">${bol({ id: S.krent, hat: sp(S.krent).hat, krenten: 1, mond: 'oei' })}<div><h2>Te krenterig</h2><p>${S.krent === ik.id ? 'Jij gaat' : naam(S.krent) + ' gaat'} met maar ${sp(S.krent).p} krenten te krenterig het nieuwe jaar in. In 2027 gul strooien dus, te beginnen met de afwas.</p></div></div>` : ''}
     <div class="bord titels" ${t.length < 2 ? 'hidden' : ''}><h3>En verder aan tafel</h3>${t.slice(1).filter(x => sp(x.id)).map(x => `<div class="titel">${pop(sp(x.id))}<div><h3>${esc(x.t)}</h3><b>${naam(x.id)}</b><p class="klein">${esc(x.w)}</p></div></div>`).join('')}</div>
     <div class="bord"><h3>Eindstand</h3>${stand()}</div>

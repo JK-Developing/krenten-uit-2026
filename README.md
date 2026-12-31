@@ -1,6 +1,6 @@
 # De krenten uit 2026
 
-Een oudejaarsspel voor ongeveer zes volwassenen, ieder op de eigen telefoon (iPhone of Android, geen app of account nodig). Je bent een oliebol en verdient krenten. Een spel duurt hooguit 20 minuten: daarna volgt vanzelf de uitslag. Met **Meer** en **Oliebollenpauze** zet je de klok stil.
+Een oudejaarsspel voor vier tot tien volwassenen, ieder op de eigen telefoon (iPhone of Android, geen app of account nodig). Je bent een oliebol en verdient krenten. Een spel duurt hooguit 20 minuten: daarna volgt vanzelf de uitslag. Met **Meer** en **Oliebollenpauze** zet je de klok stil.
 
 ## Spelen
 
