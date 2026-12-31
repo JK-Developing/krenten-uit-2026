@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>De krenten uit 2026</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Een oudejaarsspel voor op je eigen telefoon. Vraag de spelleider om de code.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c4250">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Krenten 2026">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icoon.png">
+<link rel="apple-touch-icon" href="icoon.png">
+<link rel="preload" href="fonts/titan.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="deeg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#eeb35b"/><stop offset=".55" stop-color="#cf8430"/><stop offset="1" stop-color="#96531a"/></radialGradient>
+  <linearGradient id="nacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#072f3b"/><stop offset="1" stop-color="#14687a"/></linearGradient>
+</defs></svg>
+<header id="luifel" aria-hidden="true"></header>
+<div id="balk"><span id="net"></span><span id="mij"></span><button id="geluid" aria-label="Geluid aan of uit"></button></div>
+<main id="app" aria-live="polite"><h1>De krenten uit 2026</h1></main>
+<footer id="leider" hidden></footer>
+<canvas id="vuurwerk" hidden></canvas>
+<div id="melding" role="status"></div>
+<script src="vendor/mqtt.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="vragen.js"></script>
+<script src="tekening.js"></script>
+<script src="net.js"></script>
+<script src="leider.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
